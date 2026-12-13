@@ -80,6 +80,8 @@ jobs:
         run: echo "hash=$(sha256sum vcpkg.json | cut -d' ' -f1)" >> $GITHUB_OUTPUT
 
       - name: Configure CMake
+        env:
+          VCPKG_BINARY_SOURCES: "clear"
         run: |
           cmake -G Ninja -S . -B build-${{ matrix.buildtype }} \
             -DVCPKG_CHAINLOAD_TOOLCHAIN_FILE=$EMSDK/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake \
