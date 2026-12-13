@@ -99,6 +99,10 @@ jobs:
         run: |
           cmake --build build-${{ matrix.buildtype }} --target otclient
 
+      - name: Fix Emscripten JavaScript
+        run: |
+          sed -i 's/if (isNode) {/if (ENVIRONMENT_IS_NODE) {/g' build-${{ matrix.buildtype }}/bin/otclient.js
+
       - name: Create and Upload Artifact
         if: ${{ github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v4
