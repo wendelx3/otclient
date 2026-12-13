@@ -57,7 +57,7 @@ static constexpr std::string_view glslMainVertexShader = "\n\
     }\n",
 
     glslTextureSrcFragmentShader = "\n\
-    varying mediump vec2 v_TexCoord;\n\
+    varying highp vec2 v_TexCoord;\n\
     uniform lowp vec4 u_Color;\n\
     uniform sampler2D u_Tex0;\n\
     lowp vec4 calculatePixel() {\n\
